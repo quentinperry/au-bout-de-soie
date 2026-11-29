@@ -52,11 +52,13 @@
   .brand{display:flex;align-items:center;gap:10px;color:var(--on-night);text-decoration:none;
     font-family:var(--serif);font-size:20px;font-weight:500;white-space:nowrap;letter-spacing:-.01em}
   .brand svg{flex:none}
-  .links{display:flex;align-items:center;gap:2px;margin-left:auto}
-  .links a{position:relative;color:var(--on-night-2);text-decoration:none;font-size:14px;font-weight:500;
-    padding:8px 12px;border-radius:99px;white-space:nowrap;transition:color .2s,background .2s}
+  .links{display:flex;align-items:center;gap:0;margin-left:auto}
+  .links a{position:relative;display:inline-flex;align-items:baseline;gap:5px;color:var(--on-night-2);text-decoration:none;font-size:14px;font-weight:500;
+    padding:8px 10px;border-radius:99px;white-space:nowrap;transition:color .2s,background .2s}
+  .links a .n{font-family:var(--serif);font-style:italic;font-size:12.5px;color:#7f8ea0;transition:color .2s}
   .links a:hover{color:#fff;background:rgba(255,255,255,.08)}
   .links a.active{color:var(--silk-2)}
+  .links a.active .n{color:var(--silk)}
   .links a.active::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--silk)}
   .lang{display:inline-flex;flex:none;margin-left:10px;padding:3px;border-radius:99px;background:rgba(255,255,255,.08);
     border:1px solid rgba(255,255,255,.14)}
@@ -64,23 +66,34 @@
     padding:5px 10px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
   .lang button:hover{color:#fff}
   .lang button.on{background:var(--silk);color:var(--night)}
-  .menu-btn{display:none;margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
-    background:rgba(255,255,255,.06);color:var(--on-night);cursor:pointer;align-items:center;justify-content:center}
-  .menu-btn svg{transition:transform .25s var(--ease)}
-  @media (max-width:960px){
-    .menu-btn{display:inline-flex}
+  .menu-btn{display:none;margin-left:auto;min-width:0;height:40px;padding:0 12px 0 14px;gap:7px;border-radius:99px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07);color:var(--on-night);cursor:pointer;align-items:center;font-size:14px;font-weight:600}
+  .menu-btn .mb-n{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--silk-2)}
+  .menu-btn .mb-n:empty{display:none}
+  .menu-btn .mb-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .menu-btn svg{flex:none;transition:transform .25s var(--ease)}
+  .nav.open .menu-btn svg{transform:rotate(180deg)}
+  .nav-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.06);opacity:0;transition:opacity .3s}
+  .nav.solid .nav-prog{opacity:1}
+  .nav-prog span{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#d9693a,#f0c674)}
+  .menu-head{display:none}
+  @media (max-width:1100px){
+    .menu-btn{display:inline-flex;order:2}
+    .nav .lang{order:3;margin-left:0}
     .nav .in{gap:10px}
-    .nav .lang{margin-left:0}
     .links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;margin:0;
-      padding:12px 16px 20px;background:rgba(18,29,41,.98);backdrop-filter:blur(12px);
+      padding:10px 16px 20px;background:rgba(18,29,41,.98);backdrop-filter:blur(12px);max-height:calc(100svh - var(--nav-h));overflow-y:auto;
       box-shadow:0 20px 40px rgba(0,0,0,.35);transform:translateY(-8px);opacity:0;visibility:hidden;
       transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
     .nav.open .links{opacity:1;transform:none;visibility:visible}
     .nav.open{background:rgba(18,29,41,.98)}
-    .links a{font-size:17px;padding:13px 14px;border-radius:12px}
+    .menu-head{display:block;padding:6px 14px 8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--on-night-2)}
+    .links a{font-size:17px;padding:12px 14px;border-radius:12px;gap:12px}
+    .links a .n{font-size:15px;min-width:22px}
     .links a.active{background:rgba(212,162,76,.12)}
     .links a.active::after{left:auto;right:16px;top:50%;bottom:auto;margin:-2px 0 0}
   }
+  @media (max-width:480px){ .brand .txt{display:none} .nav .in{padding:0 14px} }
 
   /* ---------- Hero ---------- */
   .hero{position:relative;min-height:min(100svh,920px);display:flex;flex-direction:column;justify-content:flex-end;
@@ -175,7 +188,7 @@
   .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
   .goal{position:relative;padding:30px 30px 30px 96px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow-s)}
   .goal .num{position:absolute;left:28px;top:22px;font-family:var(--serif);font-size:52px;line-height:1;font-style:italic;color:var(--silk)}
-  .goal small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+  .goal h4{font-size:clamp(21px,2.2vw,25px);font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:8px}
   .goal p{font-size:16.5px;color:var(--ink-2)}
   .route-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:72px 0 26px}
   .route-head h3{font-size:clamp(26px,3vw,34px);font-weight:400}
@@ -346,6 +359,20 @@
   .nl-body a{word-break:break-word}
   .nl-body .close-nl{margin-top:22px}
   .nl-note{color:var(--muted);font-size:14.5px;font-style:italic}
+  .nl-jump{display:flex;align-items:center;gap:8px;margin:-16px 0 22px;max-width:880px;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .nl-jump::-webkit-scrollbar{display:none}
+  .nl-jump .lab{flex:none;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+  .nl-jump button{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);
+    background:var(--card);cursor:pointer;font-family:var(--serif);font-size:15px;color:var(--ink-2);transition:border-color .2s,background .2s,color .2s}
+  .nl-jump button span{font-size:16px}
+  .nl-jump button:hover{border-color:var(--ink-2)}
+  .nl-jump button.on{background:var(--night);border-color:var(--night);color:var(--on-night)}
+  details.nl[open] > summary{position:sticky;top:var(--nav-h);z-index:5;background:var(--card);border-radius:var(--radius) var(--radius) 0 0;
+    box-shadow:0 1px 0 var(--line-2)}
+  details.nl[open] > summary.stuck{box-shadow:0 10px 24px -12px rgba(29,26,22,.35);border-radius:0}
+  .nl-end{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .nl-end .next{max-width:100%}
+  .nl-end .next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46ch}
 
   /* ---------- Musique ---------- */
   .music{columns:2 420px;column-gap:28px}
@@ -449,25 +476,28 @@
   <div class="in">
     <a class="brand" href="#top">
       <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 66 C30 26 50 88 70 46 S88 34 92 34" fill="none" stroke="#d4a24c" stroke-width="8" stroke-linecap="round"/><circle cx="92" cy="34" r="8" fill="#d4a24c"/></svg>
-      Au bout de soie
+      <span class="txt">Au bout de soie</span>
     </a>
     <div class="links" id="navLinks">
-      <a href="#film" data-i18n="navFilm">Le film</a>
-      <a href="#aventure" data-i18n="navJourney">L’aventure</a>
-      <a href="#portraits" data-i18n="navPortraits">Portraits</a>
-      <a href="#newsletters" data-i18n="navNews">Newsletters</a>
-      <a href="#musique" data-i18n="navMusic">Bande-son</a>
-      <a href="#partenaires" data-i18n="navPartners">Partenaires</a>
-      <a href="#presse" data-i18n="navPress">Presse</a>
+      <span class="menu-head" data-i18n="toc">Sommaire</span>
+      <a href="#film"><span class="n">01</span><span data-i18n="navFilm">Le film</span></a>
+      <a href="#aventure"><span class="n">02</span><span data-i18n="navJourney">L’aventure</span></a>
+      <a href="#portraits"><span class="n">03</span><span data-i18n="navPortraits">Portraits</span></a>
+      <a href="#newsletters"><span class="n">04</span><span data-i18n="navNews">Newsletters</span></a>
+      <a href="#musique"><span class="n">05</span><span data-i18n="navMusic">Bande-son</span></a>
+      <a href="#partenaires"><span class="n">06</span><span data-i18n="navPartners">Partenaires</span></a>
+      <a href="#presse"><span class="n">07</span><span data-i18n="navPress">Presse</span></a>
     </div>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" id="langFr" class="on" aria-pressed="true" lang="fr">FR</button>
       <button type="button" id="langEn" aria-pressed="false" lang="en">EN</button>
     </div>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="menu" aria-label="Menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="menuIc" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
+      <span class="mb-n" id="mbN"></span><span class="mb-t" id="mbT">Sommaire</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
   </div>
+  <span class="nav-prog" aria-hidden="true"><span id="navProg"></span></span>
 </nav>
 
 <header class="hero" id="top">
@@ -598,6 +628,7 @@
         <p class="sub" data-i18n="newsSub">9 numéros, du compte à rebours du départ à la ligne d’arrivée à Aktaou.</p>
         <p class="nl-note" id="nlFrNote" style="display:none"></p>
       </div>
+      <div class="nl-jump" id="nlJump" role="group" data-i18n-aria="jumpAria" aria-label="Aller à un numéro"></div>
       <div class="news" id="newsList"></div>
     </div>
   </section>
@@ -1085,7 +1116,7 @@ var T = {
   fr: {
     title:"Au bout de soie : le film et l’aventure",
     desc:"Le documentaire Au bout de soie : 6 000 km à vélo sur la Route de la Soie pour promouvoir la microfinance solidaire. Film, portraits de micro-entrepreneurs, newsletters et bande-son.",
-    skip:"Aller au contenu", menu:"Menu", toTop:"Revenir en haut", footerNav:"Plan du site", filterAria:"Filtrer par pays",
+    skip:"Aller au contenu", menu:"Menu", toc:"Sommaire", toTop:"Revenir en haut", footerNav:"Plan du site", filterAria:"Filtrer par pays",
     navFilm:"Le film", navJourney:"L’aventure", navPortraits:"Portraits", navNews:"Newsletters", navMusic:"Bande-son", navPartners:"Partenaires", navPress:"Presse",
     kicker:"Le film & l’aventure",
     statBike:"à vélo", statSilk:"Route de la Soie", statRoad:"sur la route", statEnt:"micro-entrepreneurs",
@@ -1101,13 +1132,13 @@ var T = {
     portraitsSub:"Les interviews complètes filmées au fil de la route : coiffeurs, éleveurs, restauratrices, tisseuses… ils racontent ce que le microcrédit a changé dans leur vie.",
     newsOver:"La newsletter", newsH2:"Revivez le voyage, étape par étape",
     newsSub:"9 numéros, du compte à rebours du départ à la ligne d’arrivée à Aktaou.",
-    newsFrNote:"", closeNl:"Refermer ce numéro",
+    newsFrNote:"", closeNl:"Refermer ce numéro", issueShort:"Numéros", nextIssue:"Suivant : N° ", jumpAria:"Aller à un numéro",
     musicOver:"La bande-son", musicH2:"Les titres du film", musicSub:"La playlist classée par séquence du film.",
     partnersOver:"Sur le terrain", partnersH2:"Les partenaires de terrain",
     pressOver:"Pour aller plus loin", pressH2:"Ils en ont parlé",
     footerP:"Site construit à partir de la page du projet. Pour toute question, contactez Guilhem ou Quentin via la <a id=\"notionLink\" target=\"_blank\" rel=\"noopener\">page Notion du projet</a>.",
     watchAgain:"▶ Revoir le film", close:"Fermer",
-    all:"Tous", watch:"Regarder", noLabel:"N° ", issue:"Newsletter N° ", goalLabel:"Objectif ",
+    all:"Tous", watch:"Regarder", noLabel:"N° ", issue:"Newsletter N° ", goalTitles:["Sortir 1 000 personnes de la pauvreté","Faire connaître leurs réussites"],
     problemPre:"Problème d’affichage ? ", problemLink:"Ouvrir la vidéo dans un nouvel onglet",
     fallbackTitle:"Cette piste s’écoute sur son site d’origine", fallbackBtn:"Ouvrir le lecteur externe",
     iframeFilmTitle:"Au bout de soie : le film", teaserModalTitle:"Au bout de soie : le teaser",
@@ -1133,7 +1164,7 @@ var T = {
   en: {
     title:"Au bout de soie: the film and the journey",
     desc:"The documentary Au bout de soie: 6,000 km by bike along the Silk Road to promote solidarity microfinance. The film, micro-entrepreneur portraits, newsletters and soundtrack.",
-    skip:"Skip to content", menu:"Menu", toTop:"Back to top", footerNav:"Site map", filterAria:"Filter by country",
+    skip:"Skip to content", menu:"Menu", toc:"Contents", toTop:"Back to top", footerNav:"Site map", filterAria:"Filter by country",
     navFilm:"The film", navJourney:"The journey", navPortraits:"Portraits", navNews:"Newsletters", navMusic:"Soundtrack", navPartners:"Partners", navPress:"Press",
     kicker:"The film and the journey",
     statBike:"by bike", statSilk:"Silk Road", statRoad:"on the road", statEnt:"micro-entrepreneurs",
@@ -1149,13 +1180,13 @@ var T = {
     portraitsSub:"Full interviews filmed along the way: hairdressers, farmers, restaurant owners, weavers… they tell what microcredit changed in their lives.",
     newsOver:"The newsletter", newsH2:"Relive the journey, stage by stage",
     newsSub:"9 issues, from the pre-departure countdown to the finish line in Aktau.",
-    newsFrNote:"The original newsletters are in French.", closeNl:"Close this issue",
+    newsFrNote:"The original newsletters are in French.", closeNl:"Close this issue", issueShort:"Issues", nextIssue:"Next: No. ", jumpAria:"Go to an issue",
     musicOver:"The soundtrack", musicH2:"Songs from the film", musicSub:"The playlist, ordered by film sequence.",
     partnersOver:"On the ground", partnersH2:"Field partners",
     pressOver:"To go further", pressH2:"In the press",
     footerP:"This site is built from the project page. For any question, contact Guilhem or Quentin via the <a id=\"notionLink\" target=\"_blank\" rel=\"noopener\">project's Notion page</a>.",
     watchAgain:"▶ Watch the film again", close:"Close",
-    all:"All", watch:"Watch", noLabel:"No. ", issue:"Issue ", goalLabel:"Goal ",
+    all:"All", watch:"Watch", noLabel:"No. ", issue:"Issue ", goalTitles:["Lift 1,000 people out of poverty","Share their success stories"],
     problemPre:"Display issue? ", problemLink:"Open the video in a new tab",
     fallbackTitle:"This track plays on its original site", fallbackBtn:"Open the external player",
     iframeFilmTitle:"Au bout de soie: the film", teaserModalTitle:"Au bout de soie: the teaser",
@@ -1302,7 +1333,7 @@ function renderHeroRoute(){
 function renderGoals(){
   var g = goalsText();
   $("goals").innerHTML = g.map(function(x,i){
-    return '<div class="goal"><span class="num">'+(i+1)+'</span><small>'+esc(T[LANG].goalLabel)+(i+1)+'</small><p>'+esc(x)+'</p></div>';
+    return '<div class="goal"><span class="num">'+(i+1)+'</span><h4>'+esc(T[LANG].goalTitles[i])+'</h4><p>'+esc(x)+'</p></div>';
   }).join("");
 }
 
@@ -1361,28 +1392,78 @@ function renderInterviews(filter){
   });
 }
 
+function openIssue(id){
+  var d = document.getElementById(id);
+  if(!d) return;
+  d.open = true;
+  d.scrollIntoView({block:"start", behavior: REDUCED ? "auto" : "smooth"});
+  d.querySelector("summary").focus({preventScroll:true});
+}
 function renderNewsletters(){
-  var openIds = [];
-  each($("newsList").querySelectorAll("details[open]"), function(d){ openIds.push(d.id); });
-  $("newsList").innerHTML = DATA.newsletters.map(function(n){
+  var openIds = [], d = T[LANG], NL = DATA.newsletters;
+  each($("newsList").querySelectorAll("details[open]"), function(x){ openIds.push(x.id); });
+  $("nlJump").innerHTML = '<span class="lab">'+esc(d.issueShort)+'</span>' + NL.map(function(n){
+    return '<button type="button" data-go="nl'+n.n+'" title="'+esc(nlTitle(n))+'" aria-label="'+esc(d.issue+n.n+" : "+nlTitle(n))+'"><span aria-hidden="true">'+n.icon+'</span>'+n.n+'</button>';
+  }).join("");
+  $("newsList").innerHTML = NL.map(function(n, i){
+    var nx = NL[i+1];
     return '<details class="nl" id="nl'+n.n+'"><summary>'+
       '<span class="em" aria-hidden="true">'+n.icon+'</span>'+
-      '<span class="meta"><span>'+esc(T[LANG].issue)+n.n+'</span><b>'+esc(nlTitle(n))+'</b></span>'+
+      '<span class="meta"><span>'+esc(d.issue)+n.n+'</span><b>'+esc(nlTitle(n))+'</b></span>'+
       '<span class="chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>'+
       '</summary><div class="nl-body">'+renderMd(n.body)+
-      '<p class="close-nl"><button type="button" class="btn line" data-close="nl'+n.n+'">'+esc(T[LANG].closeNl)+
-      ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></p></div></details>';
+      '<div class="nl-end"><button type="button" class="btn line" data-close="nl'+n.n+'">'+esc(d.closeNl)+
+      ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>'+
+      (nx ? '<button type="button" class="btn dark next" data-next="nl'+nx.n+'" data-close-cur="nl'+n.n+'"><span>'+esc(d.nextIssue+nx.n+" · "+nlTitle(nx))+'</span>'+
+        ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '')+
+      '</div></div></details>';
   }).join("");
-  openIds.forEach(function(id){ var d = document.getElementById(id); if(d) d.open = true; });
+  openIds.forEach(function(id){ var x = document.getElementById(id); if(x) x.open = true; });
+  each($("nlJump").querySelectorAll("button"), function(b){
+    b.addEventListener("click", function(){ openIssue(b.getAttribute("data-go")); });
+  });
   each($("newsList").querySelectorAll("[data-close]"), function(b){
     b.addEventListener("click", function(){
-      var d = document.getElementById(b.getAttribute("data-close"));
-      d.open = false;
-      d.scrollIntoView({block:"start"});
-      d.querySelector("summary").focus();
+      var x = document.getElementById(b.getAttribute("data-close"));
+      x.open = false;
+      x.scrollIntoView({block:"start"});
+      x.querySelector("summary").focus({preventScroll:true});
     });
   });
+  each($("newsList").querySelectorAll("[data-next]"), function(b){
+    b.addEventListener("click", function(){
+      document.getElementById(b.getAttribute("data-close-cur")).open = false;
+      openIssue(b.getAttribute("data-next"));
+    });
+  });
+  each($("newsList").querySelectorAll("details.nl"), function(x){
+    var sm = x.querySelector("summary");
+    /* refermer depuis l’en-tête collé : revenir au début du numéro */
+    sm.addEventListener("click", function(){
+      if(x.open && sm.getBoundingClientRect().top <= $("nav").offsetHeight + 1 && x.getBoundingClientRect().top < 0){
+        setTimeout(function(){ x.scrollIntoView({block:"start"}); }, 0);
+      }
+    });
+    x.addEventListener("toggle", nlState);
+  });
+  nlState();
 }
+/* numéros ouverts (pastilles) et en-tête collé (ombre) */
+function nlState(){
+  each(document.querySelectorAll("#nlJump button"), function(b){
+    var x = document.getElementById(b.getAttribute("data-go"));
+    b.classList.toggle("on", !!(x && x.open));
+  });
+  nlStuck();
+}
+function nlStuck(){
+  var top = $("nav").offsetHeight;
+  each(document.querySelectorAll("details.nl[open] > summary"), function(sm){
+    var r = sm.getBoundingClientRect(), pr = sm.parentNode.getBoundingClientRect();
+    sm.classList.toggle("stuck", r.top <= top + 0.5 && pr.top < top - 1);
+  });
+}
+window.addEventListener("scroll", nlStuck, {passive:true});
 
 var ORDER = ["Introduction ▶️","Myanmar 🇲🇲","Thaïlande 🇹🇭","Bangladesh 🇧🇩","Inde 🇮🇳","Kirghizistan 🇰🇬","Tadjikistan 🇹🇯","Ouzbékistan 🇺🇿 – Kazakhstan 🇰🇿","Conclusion 🏁"];
 
@@ -1487,6 +1568,7 @@ function setLang(l){
   applyStatic();
   renderDynamic();
   revealAll();
+  spy(true);
 }
 $("langFr").addEventListener("click", function(){ setLang("fr"); });
 $("langEn").addEventListener("click", function(){ setLang("en"); });
@@ -1509,40 +1591,47 @@ $("teaserBtn").addEventListener("click", function(){
   openModal(T[LANG].teaserModalTitle, DATA.film.teaserUrl);
 });
 
-/* ---------- navigation ---------- */
+/* ---------- navigation : sommaire collant ---------- */
 var nav = $("nav"), menuBtn = $("menuBtn"), toTop = $("toTop");
-function closeMenu(){
-  nav.classList.remove("open");
-  menuBtn.setAttribute("aria-expanded","false");
-  $("menuIc").setAttribute("d","M4 7h16M4 12h16M4 17h16");
-}
-menuBtn.addEventListener("click", function(){
-  var open = !nav.classList.contains("open");
+function setMenu(open){
   nav.classList.toggle("open", open);
   menuBtn.setAttribute("aria-expanded", String(open));
-  $("menuIc").setAttribute("d", open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16");
-});
+}
+function closeMenu(){ setMenu(false); }
+menuBtn.addEventListener("click", function(){ setMenu(!nav.classList.contains("open")); });
 each(document.querySelectorAll("#navLinks a"), function(a){ a.addEventListener("click", closeMenu); });
 document.addEventListener("click", function(e){ if(nav.classList.contains("open") && !nav.contains(e.target)) closeMenu(); });
 
 function onScroll(){
-  var y = window.scrollY || window.pageYOffset;
+  var y = window.scrollY || window.pageYOffset, max = document.documentElement.scrollHeight - window.innerHeight;
   nav.classList.toggle("solid", y > 40);
   toTop.classList.toggle("show", y > 900);
+  $("navProg").style.transform = "scaleX("+(max > 0 ? Math.min(1, y/max) : 0).toFixed(4)+")";
 }
 window.addEventListener("scroll", onScroll, {passive:true});
 toTop.addEventListener("click", function(){ window.scrollTo({top:0}); document.querySelector(".brand").focus({preventScroll:true}); });
 
-/* section active dans la navigation */
+/* section en cours : lien actif, bouton du sommaire et ancre dans l’adresse */
 var navLinks = document.querySelectorAll("#navLinks a");
 var sections = Array.prototype.map.call(navLinks, function(a){ return document.querySelector(a.getAttribute("href")); });
-function spy(){
+var spyCur = null;
+function spy(force){
   var y = (window.scrollY || window.pageYOffset) + window.innerHeight*0.35, cur = -1;
   sections.forEach(function(s,i){ if(s && s.offsetTop <= y) cur = i; });
+  if(cur===spyCur && force!==true) return;
+  var first = spyCur===null;
+  spyCur = cur;
   each(navLinks, function(a,i){
     a.classList.toggle("active", i===cur);
-    if(i===cur) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current");
+    if(i===cur) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current");
   });
+  var a = navLinks[cur];
+  $("mbN").textContent = a ? a.querySelector(".n").textContent : "";
+  $("mbT").textContent = a ? a.lastElementChild.textContent : T[LANG].toc;
+  menuBtn.setAttribute("aria-label", T[LANG].toc+(a ? " : "+a.lastElementChild.textContent : ""));
+  if(!first && window.history && history.replaceState){
+    try{ history.replaceState(null, "", cur>=0 ? "#"+sections[cur].id : location.pathname+location.search); }catch(e){}
+  }
 }
 window.addEventListener("scroll", spy, {passive:true});
 window.addEventListener("resize", spy);
