@@ -175,7 +175,7 @@
   .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
   .goal{position:relative;padding:30px 30px 30px 96px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow-s)}
   .goal .num{position:absolute;left:28px;top:22px;font-family:var(--serif);font-size:52px;line-height:1;font-style:italic;color:var(--silk)}
-  .goal small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+  .goal h4{font-size:clamp(21px,2.2vw,25px);font-weight:500;line-height:1.2;color:var(--ink);margin-bottom:8px}
   .goal p{font-size:16.5px;color:var(--ink-2)}
   .route-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:72px 0 26px}
   .route-head h3{font-size:clamp(26px,3vw,34px);font-weight:400}
@@ -1107,7 +1107,7 @@ var T = {
     pressOver:"Pour aller plus loin", pressH2:"Ils en ont parlé",
     footerP:"Site construit à partir de la page du projet. Pour toute question, contactez Guilhem ou Quentin via la <a id=\"notionLink\" target=\"_blank\" rel=\"noopener\">page Notion du projet</a>.",
     watchAgain:"▶ Revoir le film", close:"Fermer",
-    all:"Tous", watch:"Regarder", noLabel:"N° ", issue:"Newsletter N° ", goalLabel:"Objectif ",
+    all:"Tous", watch:"Regarder", noLabel:"N° ", issue:"Newsletter N° ", goalTitles:["Sortir 1 000 personnes de la pauvreté","Faire connaître leurs réussites"],
     problemPre:"Problème d’affichage ? ", problemLink:"Ouvrir la vidéo dans un nouvel onglet",
     fallbackTitle:"Cette piste s’écoute sur son site d’origine", fallbackBtn:"Ouvrir le lecteur externe",
     iframeFilmTitle:"Au bout de soie : le film", teaserModalTitle:"Au bout de soie : le teaser",
@@ -1155,7 +1155,7 @@ var T = {
     pressOver:"To go further", pressH2:"In the press",
     footerP:"This site is built from the project page. For any question, contact Guilhem or Quentin via the <a id=\"notionLink\" target=\"_blank\" rel=\"noopener\">project's Notion page</a>.",
     watchAgain:"▶ Watch the film again", close:"Close",
-    all:"All", watch:"Watch", noLabel:"No. ", issue:"Issue ", goalLabel:"Goal ",
+    all:"All", watch:"Watch", noLabel:"No. ", issue:"Issue ", goalTitles:["Lift 1,000 people out of poverty","Share their success stories"],
     problemPre:"Display issue? ", problemLink:"Open the video in a new tab",
     fallbackTitle:"This track plays on its original site", fallbackBtn:"Open the external player",
     iframeFilmTitle:"Au bout de soie: the film", teaserModalTitle:"Au bout de soie: the teaser",
@@ -1302,7 +1302,7 @@ function renderHeroRoute(){
 function renderGoals(){
   var g = goalsText();
   $("goals").innerHTML = g.map(function(x,i){
-    return '<div class="goal"><span class="num">'+(i+1)+'</span><small>'+esc(T[LANG].goalLabel)+(i+1)+'</small><p>'+esc(x)+'</p></div>';
+    return '<div class="goal"><span class="num">'+(i+1)+'</span><h4>'+esc(T[LANG].goalTitles[i])+'</h4><p>'+esc(x)+'</p></div>';
   }).join("");
 }
 
