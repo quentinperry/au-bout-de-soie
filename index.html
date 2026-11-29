@@ -279,9 +279,10 @@
   .meet span{display:block;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:#efe6d4}
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
   .mate{padding:24px 24px 22px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-  .mate header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .mate .ic{width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--night);
-    background:radial-gradient(circle at 30% 25%,var(--silk-2),var(--silk));box-shadow:0 0 0 6px rgba(212,162,76,.12)}
+  .mate header{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+  .mate .face{flex:none;width:76px;height:76px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#d9693a,#f0c674);
+    box-shadow:0 0 0 6px rgba(212,162,76,.12)}
+  .mate .face img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--night);background:#a9c6e3}
   .mate h4{color:#f7f0e2;font-size:26px;font-weight:400;line-height:1.1}
   .mate .role{font-family:var(--serif);font-style:italic;color:var(--silk-2);font-size:16px}
   .mate .pos{display:block;font-size:12px;color:var(--on-night-2);margin-top:2px}
@@ -1118,13 +1119,13 @@ var T = {
     stepsAria:"Pays traversés", stepWord:"Étape", depart:"Départ", arrive:"Arrivée", flying:"En vol",
     mapPlay:"Lire l’animation", mapPause:"Mettre en pause", mapReplay:"Rejouer le parcours",
     teamAlt:"Illustration de Benjamin (à gauche) et Guilhem (à droite), bras levés en maillots bleu ciel, à côté de leurs vélos chargés de sacoches, devant des montagnes enneigées.",
-    meetH:"Leur rencontre", meetP:"En CE2, lorsqu’ils avaient 8 ans. Quinze ans plus tard, tous les deux en césure, ils se lancent dans l’aventure !",
+    faceAlt:"Portrait illustré de ", meetH:"Leur rencontre", meetP:"En CE2, lorsqu’ils avaient 8 ans. Quinze ans plus tard, tous les deux en césure, ils se lancent dans l’aventure !",
     mates:[
-      {name:"Benjamin", role:"Le pédalier", pos:"À gauche sur l’illustration", icon:"crank", points:[
+      {name:"Benjamin", role:"Le pédalier", pos:"À gauche sur l’illustration", photo:"benjamin", points:[
         "Benjamin est un curieux. Il aime tout voir et tout comprendre. Comme le pédalier l’est au vélo, il est le cerveau et la force vive de l’équipe !",
         "Il aime s’engager pour les autres dans de nouveaux défis, et se dépasse à chaque fois pour les mener à bien.",
         "Passionné de planeur et de parachutisme, il a choisi d’atterrir un an pour mettre le pied aux pédales !"]},
-      {name:"Guilhem", role:"Le guidon", pos:"À droite sur l’illustration", icon:"bars", points:[
+      {name:"Guilhem", role:"Le guidon", pos:"À droite sur l’illustration", photo:"guilhem", points:[
         "Guilhem est un fonceur, il va de l’avant. C’est lui qui manie la boussole quand parfois l’équipe ne sait plus où donner de la tête.",
         "Très attiré par la création et le développement d’entreprise, six ans de théâtre ont renforcé son goût d’entreprendre ensemble.",
         "S’il est un grand amateur de voile légère, un vélo fait son bonheur quand il faut se déplacer sur terre !"]}
@@ -1177,13 +1178,13 @@ var T = {
     stepsAria:"Countries crossed", stepWord:"Stage", depart:"Start", arrive:"Finish", flying:"In flight",
     mapPlay:"Play the animation", mapPause:"Pause", mapReplay:"Replay the journey",
     teamAlt:"Illustration of Benjamin (left) and Guilhem (right), arms raised in sky-blue jerseys, next to their bikes loaded with panniers, in front of snowy mountains.",
-    meetH:"How they met", meetP:"In third grade, when they were 8. Fifteen years later, both on a gap year, they set off on the adventure!",
+    faceAlt:"Illustrated portrait of ", meetH:"How they met", meetP:"In third grade, when they were 8. Fifteen years later, both on a gap year, they set off on the adventure!",
     mates:[
-      {name:"Benjamin", role:"The crankset", pos:"Left in the illustration", icon:"crank", points:[
+      {name:"Benjamin", role:"The crankset", pos:"Left in the illustration", photo:"benjamin", points:[
         "Benjamin is the curious one. He wants to see everything and understand everything. Like the crankset on a bike, he is the brain and the driving force of the team!",
         "He loves taking on new challenges for others, and pushes himself every time to see them through.",
         "A glider and skydiving enthusiast, he chose to come down to earth for a year and put his feet on the pedals!"]},
-      {name:"Guilhem", role:"The handlebars", pos:"Right in the illustration", icon:"bars", points:[
+      {name:"Guilhem", role:"The handlebars", pos:"Right in the illustration", photo:"guilhem", points:[
         "Guilhem is a go-getter who always moves forward. He is the one holding the compass when the team no longer knows which way to turn.",
         "Drawn to creating and growing businesses, six years of theatre strengthened his taste for building things together.",
         "A keen dinghy sailor, on dry land a bike is what makes him happy!"]}
@@ -1306,12 +1307,6 @@ function renderGoals(){
   }).join("");
 }
 
-var MATE_ICONS = {
-  /* pédalier : plateau, manivelle et pédale */
-  crank:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="1.6"/><path d="M10 10l7 7"/><path d="M15 19h5"/></svg>',
-  /* guidon de vélo de route */
-  bars:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h19"/><path d="M5 8c-2 0-2.5 2-2.5 4s1 3.5 3 3.5"/><path d="M19 8c2 0 2.5 2 2.5 4s-1 3.5-3 3.5"/><path d="M12 8v9"/><path d="M9.5 8V6.5h5V8"/></svg>'
-};
 function renderTeam(){
   var d = T[LANG];
   $("teamImg").alt = d.teamAlt;
@@ -1319,7 +1314,8 @@ function renderTeam(){
     '<div class="team-intro"><div><small>'+esc(d.teamOver)+'</small><h3>'+esc(DATA.team.names)+'</h3><p>'+esc(teamDesc())+'</p></div>'+
     '<p class="meet"><b>'+esc(d.meetH)+'</b><span>'+esc(d.meetP)+'</span></p></div>'+
     '<div class="duo">'+d.mates.map(function(m){
-      return '<article class="mate"><header><span class="ic">'+MATE_ICONS[m.icon]+'</span><div><h4>'+esc(m.name)+'</h4>'+
+      return '<article class="mate"><header><picture class="face"><source type="image/webp" srcset="assets/'+m.photo+'.webp">'+
+        '<img src="assets/'+m.photo+'.jpg" width="256" height="256" loading="lazy" decoding="async" alt="'+esc(d.faceAlt+m.name)+'"></picture><div><h4>'+esc(m.name)+'</h4>'+
         '<span class="role">'+esc(m.role)+'</span><span class="pos">'+esc(m.pos)+'</span></div></header>'+
         '<ul>'+m.points.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></article>';
     }).join("")+'</div>';
