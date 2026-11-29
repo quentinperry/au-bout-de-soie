@@ -257,16 +257,39 @@
     .map-caption{position:static;width:auto;border-radius:0;border:0;border-top:1px solid rgba(255,255,255,.08);box-shadow:none;background:#121d29}
     .map-legend{top:auto;bottom:10px;right:auto;left:10px;padding:6px 12px;font-size:11.5px}
   }
-  .team{margin-top:72px;position:relative;overflow:hidden;background:var(--night);color:var(--on-night);border-radius:24px;
-    padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:auto 1fr;gap:28px 36px;align-items:center;box-shadow:var(--shadow)}
-  .team::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;
-    background:radial-gradient(circle,rgba(212,162,76,.28),transparent 65%);pointer-events:none}
-  .team .avatar{width:104px;height:104px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:48px;
-    background:radial-gradient(circle at 30% 25%,var(--silk-2),var(--clay-2));box-shadow:0 0 0 8px rgba(255,255,255,.06)}
+  .team{margin-top:72px;position:relative;overflow:hidden;background:var(--night);color:var(--on-night);border-radius:24px;box-shadow:var(--shadow)}
+  .team-photo{position:relative;margin:0;aspect-ratio:1672/941;background:#a9c6e3}
+  .team-photo img{width:100%;height:100%;object-fit:cover}
+  .team-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,transparent 62%,rgba(18,29,41,.55) 84%,var(--night) 100%)}
+  .tag{position:absolute;z-index:1;bottom:5%;display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;border-radius:99px;
+    background:rgba(18,29,41,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);
+    color:#f7f0e2;font-family:var(--serif);font-size:clamp(12px,1.6vw,16px);line-height:1.2;white-space:nowrap}
+  .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--silk)}
+  .tag.l{right:51.5%}
+  .tag.r{left:52%}
+  .team-body{position:relative;padding:8px clamp(22px,5vw,52px) clamp(28px,5vw,52px)}
+  .team-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
   .team small{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--silk-2)}
-  .team h3{color:#f7f0e2;font-size:clamp(26px,3vw,34px);font-weight:400;margin-top:4px}
-  .team p{max-width:640px;margin-top:10px;color:#cfc3aa;font-size:16.5px}
-  @media (max-width:560px){ .team{grid-template-columns:1fr} .team .avatar{width:80px;height:80px;font-size:38px} }
+  .team h3{color:#f7f0e2;font-size:clamp(28px,3.4vw,40px);font-weight:400;margin-top:4px}
+  .team-intro p{margin-top:10px;color:#cfc3aa;font-size:16.5px}
+  .meet{position:relative;padding:20px 22px 20px 58px;border-radius:18px;background:rgba(212,162,76,.1);border:1px solid rgba(212,162,76,.25)}
+  .meet::before{content:"“";position:absolute;left:18px;top:6px;font-family:var(--serif);font-size:58px;line-height:1;color:var(--silk)}
+  .meet b{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silk-2)}
+  .meet span{display:block;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:#efe6d4}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+  .mate{padding:24px 24px 22px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  .mate header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .mate .ic{width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--night);
+    background:radial-gradient(circle at 30% 25%,var(--silk-2),var(--silk));box-shadow:0 0 0 6px rgba(212,162,76,.12)}
+  .mate h4{color:#f7f0e2;font-size:26px;font-weight:400;line-height:1.1}
+  .mate .role{font-family:var(--serif);font-style:italic;color:var(--silk-2);font-size:16px}
+  .mate .pos{display:block;font-size:12px;color:var(--on-night-2);margin-top:2px}
+  .mate ul{list-style:none;display:grid;gap:10px}
+  .mate li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.6;color:#d6cbb4}
+  .mate li::before{content:"";position:absolute;left:2px;top:.72em;width:10px;height:2px;border-radius:2px;background:linear-gradient(90deg,#d9693a,#f0c674)}
+  @media (max-width:820px){ .team-intro{grid-template-columns:1fr} .duo{grid-template-columns:1fr} }
+  @media (max-width:560px){ .team-photo{aspect-ratio:5/4} .team-photo img{object-position:50% 35%} .tag{font-size:13px} }
 
   /* ---------- Portraits ---------- */
   .filters{display:flex;gap:8px;margin-bottom:28px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;
@@ -540,7 +563,18 @@
         <ol class="steps" id="route" data-i18n-aria="stepsAria" aria-label="Pays traversés"></ol>
       </div>
 
-      <div class="team reveal" id="team"></div>
+      <div class="team reveal" id="team">
+        <figure class="team-photo">
+          <picture>
+            <source type="image/webp" srcset="assets/equipe-900.webp 900w, assets/equipe-1600.webp 1600w" sizes="(max-width:1180px) 100vw, 1140px">
+            <img id="teamImg" src="assets/equipe-1600.jpg" srcset="assets/equipe-900.jpg 900w, assets/equipe-1600.jpg 1600w" sizes="(max-width:1180px) 100vw, 1140px"
+              width="1600" height="900" loading="lazy" decoding="async" alt="">
+          </picture>
+          <span class="tag l" aria-hidden="true">Benjamin</span>
+          <span class="tag r" aria-hidden="true">Guilhem</span>
+        </figure>
+        <div class="team-body" id="teamBody"></div>
+      </div>
     </div>
   </section>
 
@@ -1082,7 +1116,19 @@ var T = {
     notionBtn:"Page Notion du projet", mcmaBtn:"Micro-crédit Macro-action (MCMA)",
     mapTitle:"Carte du parcours, de Yangon au Myanmar à Aktaou au Kazakhstan", byBike:"à vélo", byPlane:"en avion",
     stepsAria:"Pays traversés", stepWord:"Étape", depart:"Départ", arrive:"Arrivée", flying:"En vol",
-    mapPlay:"Lire l’animation", mapPause:"Mettre en pause", mapReplay:"Rejouer le parcours"
+    mapPlay:"Lire l’animation", mapPause:"Mettre en pause", mapReplay:"Rejouer le parcours",
+    teamAlt:"Illustration de Benjamin (à gauche) et Guilhem (à droite), bras levés en maillots bleu ciel, à côté de leurs vélos chargés de sacoches, devant des montagnes enneigées.",
+    meetH:"Leur rencontre", meetP:"En CE2, lorsqu’ils avaient 8 ans. Quinze ans plus tard, tous les deux en césure, ils se lancent dans l’aventure !",
+    mates:[
+      {name:"Benjamin", role:"Le pédalier", pos:"À gauche sur l’illustration", icon:"crank", points:[
+        "Benjamin est un curieux. Il aime tout voir et tout comprendre. Comme le pédalier l’est au vélo, il est le cerveau et la force vive de l’équipe !",
+        "Il aime s’engager pour les autres dans de nouveaux défis, et se dépasse à chaque fois pour les mener à bien.",
+        "Passionné de planeur et de parachutisme, il a choisi d’atterrir un an pour mettre le pied aux pédales !"]},
+      {name:"Guilhem", role:"Le guidon", pos:"À droite sur l’illustration", icon:"bars", points:[
+        "Guilhem est un fonceur, il va de l’avant. C’est lui qui manie la boussole quand parfois l’équipe ne sait plus où donner de la tête.",
+        "Très attiré par la création et le développement d’entreprise, six ans de théâtre ont renforcé son goût d’entreprendre ensemble.",
+        "S’il est un grand amateur de voile légère, un vélo fait son bonheur quand il faut se déplacer sur terre !"]}
+    ]
   },
   en: {
     title:"Au bout de soie: the film and the journey",
@@ -1130,6 +1176,18 @@ var T = {
     mapTitle:"Route map, from Yangon in Myanmar to Aktau in Kazakhstan", byBike:"by bike", byPlane:"by plane",
     stepsAria:"Countries crossed", stepWord:"Stage", depart:"Start", arrive:"Finish", flying:"In flight",
     mapPlay:"Play the animation", mapPause:"Pause", mapReplay:"Replay the journey",
+    teamAlt:"Illustration of Benjamin (left) and Guilhem (right), arms raised in sky-blue jerseys, next to their bikes loaded with panniers, in front of snowy mountains.",
+    meetH:"How they met", meetP:"In third grade, when they were 8. Fifteen years later, both on a gap year, they set off on the adventure!",
+    mates:[
+      {name:"Benjamin", role:"The crankset", pos:"Left in the illustration", icon:"crank", points:[
+        "Benjamin is the curious one. He wants to see everything and understand everything. Like the crankset on a bike, he is the brain and the driving force of the team!",
+        "He loves taking on new challenges for others, and pushes himself every time to see them through.",
+        "A glider and skydiving enthusiast, he chose to come down to earth for a year and put his feet on the pedals!"]},
+      {name:"Guilhem", role:"The handlebars", pos:"Right in the illustration", icon:"bars", points:[
+        "Guilhem is a go-getter who always moves forward. He is the one holding the compass when the team no longer knows which way to turn.",
+        "Drawn to creating and growing businesses, six years of theatre strengthened his taste for building things together.",
+        "A keen dinghy sailor, on dry land a bike is what makes him happy!"]}
+    ],
     mapNames:{"KIRGHIZISTAN":"KYRGYZSTAN","TADJIKISTAN":"TAJIKISTAN","OUZBÉKISTAN":"UZBEKISTAN","THAÏLANDE":"THAILAND","CHINE":"CHINA","MONGOLIE":"MONGOLIA","INDE":"INDIA","NÉPAL":"NEPAL","BHOUTAN":"BHUTAN","TURKMÉNISTAN":"TURKMENISTAN","GOLFE DU BENGALE":"BAY OF BENGAL","MER D'ANDAMAN":"ANDAMAN SEA","MER CASPIENNE":"CASPIAN SEA","Dacca":"Dhaka","Calcutta":"Kolkata","Bichkek":"Bishkek","Douchanbé":"Dushanbe","Samarcande":"Samarkand","Boukhara":"Bukhara","Aktaou":"Aktau","Moulmein":"Mawlamyine"}
   }
 };
@@ -1248,8 +1306,23 @@ function renderGoals(){
   }).join("");
 }
 
+var MATE_ICONS = {
+  /* pédalier : plateau, manivelle et pédale */
+  crank:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="1.6"/><path d="M10 10l7 7"/><path d="M15 19h5"/></svg>',
+  /* guidon de vélo de route */
+  bars:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h19"/><path d="M5 8c-2 0-2.5 2-2.5 4s1 3.5 3 3.5"/><path d="M19 8c2 0 2.5 2 2.5 4s-1 3.5-3 3.5"/><path d="M12 8v9"/><path d="M9.5 8V6.5h5V8"/></svg>'
+};
 function renderTeam(){
-  $("team").innerHTML = '<div class="avatar" aria-hidden="true">🚴‍♂️</div><div><small>'+esc(T[LANG].teamOver)+'</small><h3>'+esc(DATA.team.names)+'</h3><p>'+esc(teamDesc())+'</p></div>';
+  var d = T[LANG];
+  $("teamImg").alt = d.teamAlt;
+  $("teamBody").innerHTML =
+    '<div class="team-intro"><div><small>'+esc(d.teamOver)+'</small><h3>'+esc(DATA.team.names)+'</h3><p>'+esc(teamDesc())+'</p></div>'+
+    '<p class="meet"><b>'+esc(d.meetH)+'</b><span>'+esc(d.meetP)+'</span></p></div>'+
+    '<div class="duo">'+d.mates.map(function(m){
+      return '<article class="mate"><header><span class="ic">'+MATE_ICONS[m.icon]+'</span><div><h4>'+esc(m.name)+'</h4>'+
+        '<span class="role">'+esc(m.role)+'</span><span class="pos">'+esc(m.pos)+'</span></div></header>'+
+        '<ul>'+m.points.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></article>';
+    }).join("")+'</div>';
 }
 
 function renderFilters(){
